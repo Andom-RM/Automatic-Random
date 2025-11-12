@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>中文小课堂 · Giochi di Cinese per Bambini</title>
+<style>
+  :root{
+    --bg:#fff7f0; --ink:#2b2b2b; --card:#ffffff; --accent:#ff7b6e; --accent2:#5cc6ff; --good:#38c172; --warn:#f2c94c; --bad:#eb4d4b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;color:var(--ink);background:var(--bg)}
+  .wrap{max-width:1100px;margin:0 auto;padding:18px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+  h1{font-size:22px;margin:0;display:flex;align-items:center;gap:10px}
+  .logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#ffd3cd)}
+  .nav{display:flex;gap:8px;flex-wrap:wrap}
+  button{appearance:none;border:none;background:var(--accent);color:#fff;padding:10px 14px;border-radius:14px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(255,123,110,.35)}
+  button.secondary{background:#ffe5e1;color:#e3574a}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap}
+  .tab{background:#ffdcd7;color:#b64d3f}
+  .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+  .card{background:var(--card);border-radius:16px;border:1px solid #f3d6d0;box-shadow:0 6px 20px rgba(0,0,0,.04);padding:14px}
+  .title{font-weight:800;margin:0 0 8px}
+  .pill{display:inline-flex;align-items:center;gap:6px;background:#ffe5e1;color:#b64d3f;border:1px solid #ffc9c1;padding:4px 8px;border-radius:999px;font-size:12px}
+  .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .big{font-size:26px;font-weight:800}
+  .muted{color:#7f7f7f}
+  .hidden{display:none}
+  .badge{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:#ecfbff;border:1px solid #cbefff;margin:4px 6px 0 0}
+  .badge i{width:10px;height:10px;border-radius:50%;background:linear-gradient(90deg,#5cc6ff,#a0f1ff)}
+  .starbar{height:10px;background:#ffe5e1;border-radius:8px;overflow:hidden}
+  .starfill{height:100%;background:linear-gradient(90deg,#ff7b6e,#ffd36e);width:0}
+  .gamebox{min-height:180px}
+  .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#fffaf7;border:2px dashed #ffd2c6;border-radius:14px;padding:10px 12px;min-width:90px;min-height:74px;cursor:grab}
+  .tile .han{font-size:32px;font-weight:800}
+  .tile .pin{font-size:12px;color:#bb6b5e}
+  .drop{display:flex;align-items:center;justify-content:center;background:#f6fcff;border:2px dashed #bfe8ff;border-radius:14px;padding:10px 12px;min-width:120px;min-height:74px}
+  .drop.ok{border-color:#aaf1c9;background:#f3fff8}
+  .drop.bad{border-color:#ffb3b3;background:#fff6f6}
+  .shadow{box-shadow:0 8px 18px rgba(0,0,0,.08)}
+  .emoji{font-size:34px}
+  .board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .cardflip{position:relative;height:100px;border-radius:12px;transform-style:preserve-3d;transition:transform .35s}
+  .cardflip .front,.cardflip .back{position:absolute;inset:0;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    border:1px solid #ffd2c6;background:#fffaf7;backface-visibility:hidden;font-weight:800}
+  .cardflip .back{transform:rotateY(180deg);background:#ecfbff;border-color:#cbefff}
+  .cardflip.flip{transform:rotateY(180deg)}
+  .tiny{font-size:12px}
+  .good{color:var(--good)}
+  .bad{color:var(--bad)}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1><span class="logo"></span>中文小课堂 · Giochi di Cinese</h1>
+      <div class="nav">
+        <button class="tab" data-tab="home">主页 / Home</button>
+        <button class="tab" data-tab="match">配对 · Abbina</button>
+        <button class="tab" data-tab="tone">声调 · Toni</button>
+        <button class="tab" data-tab="radical">部首拼拼乐 · Radicale</button>
+        <button class="tab" data-tab="memory">记忆翻翻乐 · Memory</button>
+        <button class="secondary" id="reset">重置数据</button>
+      </div>
+    </header>
+
+    <section class="grid" id="home">
+      <div class="card" style="grid-column:span 7">
+        <h2 class="title">🎯 学习目标 Obiettivi</h2>
+        <p>用游戏的方式学习中文：<strong>词汇</strong>、<strong>拼音与声调</strong>、<strong>部首</strong>、<strong>记忆</strong>。适合小学低年级（6–10岁），界面中英双语，支持本地保存积分与徽章。</p>
+        <div class="row">
+          <span class="pill">中·意 Bilingue</span>
+          <span class="pill">离线使用 Offline</span>
+          <span class="pill">不需安装 Senza installare</span>
+        </div>
+        <div style="height:8px"></div>
+        <div class="starbar"><div class="starfill" id="starfill"></div></div>
+        <div class="row" style="margin-top:6px"><span class="muted">积分 Punti：</span><span id="score" class="big">0</span> <span class="muted">丨 星星 Stelle：</span><span id="stars" class="big">0</span></div>
+        <div id="badges" style="margin-top:6px"></div>
+      </div>
+      <div class="card" style="grid-column:span 5">
+        <h2 class="title">👩‍🏫 教师/家长区 · Insegnante</h2>
+        <p class="tiny">可以在这里新增词汇（汉字/拼音/意大利语释义/表情符号），立即出现在所有游戏中（仅本机保存）。</p>
+        <div class="row">
+          <input id="inHan" placeholder="汉字 es. 妈妈"/>
+          <input id="inPin" placeholder="拼音+调 es. māma"/>
+        </div>
+        <div class="row">
+          <input id="inIt" placeholder="意大利语 es. mamma"/>
+          <input id="inEmo" placeholder="emoji es. 👩‍👧"/>
+        </div>
+        <div class="row"><button id="addWord">添加词汇 · Aggiungi</button><span class="muted tiny">建议一次 1–3 个字的词。</span></div>
+        <div style="height:8px"></div>
+        <div id="wordList" class="tiny"></div>
+      </div>
+    </section>
+
+    <section class="grid hidden" id="match">
+      <div class="card" style="grid-column:span 7">
+        <h2 class="title">🧩 配对 · Abbina parola ↔ immagine</h2>
+        <p class="tiny">把 <strong>汉字</strong> 拖到对应的 <strong>图片/意大利语</strong> 上（Drag & Drop）。</p>
+        <div id="matchBox" class="gamebox row"></div>
+        <div class="row" style="margin-top:8px"><button id="newMatch">换一组 · Nuova serie</button><span id="matchMsg" class="muted"></span></div>
+      </div>
+      <div class="card" style="grid-column:span 5">
+        <h2 class="title">📣 发音 · Pronuncia</h2>
+        <p class="tiny">点击下面任意词条，浏览器会用中文发音（需要系统支持合成语音）。</p>
+        <div id="speakList" class="row"></div>
+      </div>
+    </section>
+
+    <section class="grid hidden" id="tone">
+      <div class="card" style="grid-column:span 12">
+        <h2 class="title">🎶 声调游戏 · Toni</h2>
+        <p class="tiny">选择正确的声调（1阴平 ◌ˉ，2阳平 ◌ˊ，3上声 ˇ，4去声 ˋ）。</p>
+        <div id="toneBox" class="gamebox"></div>
+        <div class="row" style="margin-top:8px"><button id="newTone">下一题 · Prossimo</button><span id="toneMsg" class="muted"></span></div>
+      </div>
+    </section>
+
+    <section class="grid hidden" id="radical">
+      <div class="card" style="grid-column:span 12">
+        <h2 class="title">🧱 部首拼拼乐 · Radicale + Parte fonetica</h2>
+        <p class="tiny">把部首拖到目标字的左/上方，组成完整汉字（示例性的合体字拼装）。</p>
+        <div id="radBox" class="gamebox"></div>
+        <div class="row" style="margin-top:8px"><button id="newRad">换题 · Nuovo</button><span id="radMsg" class="muted"></span></div>
+      </div>
+    </section>
+
+    <section class="grid hidden" id="memory">
+      <div class="card" style="grid-column:span 12">
+        <h2 class="title">🃏 记忆翻翻乐 · Memory</h2>
+        <p class="tiny">找到配对：一张是<strong>汉字</strong>，另一张是<strong>意大利语/emoji</strong>。</p>
+        <div id="memBoard" class="board"></div>
+        <div class="row" style="margin-top:8px"><button id="newMem">重新开始 · Ricomincia</button><span id="memMsg" class="muted"></span></div>
+      </div>
+    </section>
+  </div>
+
+<script>
+(function(){
+  // ===== 数据与工具 =====
+  const storeKey='zhKids_v1';
+  const audioCtx = (window.AudioContext? new AudioContext(): null);
+  function beep(ok=true){
+    if(!audioCtx) return;
+    const o=audioCtx.createOscillator(); const g=audioCtx.createGain();
+    o.connect(g); g.connect(audioCtx.destination);
+    o.type='sine'; o.frequency.value = ok? 880: 180;
+    g.gain.value=0.0001; g.gain.linearRampToValueAtTime(0.08, audioCtx.currentTime+0.02);
+    o.start(); setTimeout(()=>{o.stop();}, 140);
+  }
+  function sayZh(text){
+    if(!('speechSynthesis' in window)) return;
+    const u=new SpeechSynthesisUtterance(text); u.lang='zh-CN'; u.rate=0.9; u.pitch=1.0; speechSynthesis.speak(u);
+  }
+  // 默认词汇（汉字, 拼音, 意大利语, emoji）
+  const defaults=[
+    ['妈妈','māma','mamma','👩‍👧'],
+    ['爸爸','bàba','papà','👨‍👦'],
+    ['水','shuǐ','acqua','💧'],
+    ['火车','huǒchē','treno','🚆'],
+    ['山','shān','montagna','⛰️'],
+    ['月亮','yuèliang','luna','🌙'],
+    ['太阳','tàiyáng','sole','☀️'],
+    ['苹果','píngguǒ','mela','🍎'],
+    ['学校','xuéxiào','scuola','🏫'],
+    ['老师','lǎoshī','insegnante','👩‍🏫']
+  ];
+
+  function load(){
+    const raw=localStorage.getItem(storeKey);
+    if(!raw){ const data={words:defaults.map(x=>({han:x[0],pin:x[1],it:x[2],emo:x[3]})),score:0,stars:0,badges:[]}; save(data); return data; }
+    try {return JSON.parse(raw);} catch(e){ localStorage.removeItem(storeKey); return load();}
+  }
+  function save(d){ localStorage.setItem(storeKey, JSON.stringify(d)); }
+  let state = load();
+
+  function addScore(n){ state.score += n; if(state.score<0) state.score=0; const before=state.stars; state.stars = Math.floor(state.score/50); // 每50分1星
+    if(state.stars>before) unlock('STAR-'+state.stars,'小星星 '+state.stars,'累计积分达成 '+(state.stars*50)+' 分');
+    save(state); renderScore(); }
+  function unlock(code,name,desc){ if(!state.badges.includes(code)){ state.badges.push(code); notify('🏅 解锁徽章：'+name); }
+    save(state); renderBadges(); }
+  function notify(s){ const el=document.createElement('div'); el.textContent=s; el.style.position='fixed'; el.style.right='16px'; el.style.bottom='16px'; el.style.background='#2b2b2b'; el.style.color='#fff'; el.style.padding='10px 14px'; el.style.borderRadius='12px'; el.style.boxShadow='0 10px 30px rgba(0,0,0,.2)'; document.body.appendChild(el); setTimeout(()=>el.remove(),1600); }
+  function renderScore(){ document.getElementById('score').textContent=state.score; document.getElementById('stars').textContent=state.stars; const pct=(state.score%50)/50*100; document.getElementById('starfill').style.width=pct+'%'; }
+  function renderBadges(){ const box=document.getElementById('badges'); box.innerHTML=''; (state.badges||[]).forEach(code=>{ const el=document.createElement('div'); el.className='badge'; el.innerHTML='<i></i><span>'+code+'</span>'; box.appendChild(el); }); }
+
+  // ===== 导航与重置 =====
+  document.querySelectorAll('.tab').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const id=btn.dataset.tab; ['home','match','tone','radical','memory'].forEach(t=> document.getElementById(t).classList.toggle('hidden', t!==id));
+      if(id==='match') buildMatch();
+      if(id==='tone') buildTone();
+      if(id==='radical') buildRad();
+      if(id==='memory') buildMem();
+    });
+  });
+  document.getElementById('reset').addEventListener('click',()=>{ if(confirm('确定清空积分与自定义词汇？')){ localStorage.removeItem(storeKey); state=load(); renderAll(); }});
+
+  // ===== 主页：新增词汇 =====
+  function renderWords(){
+    const w=state.words; const box=document.getElementById('wordList');
+    box.innerHTML = '<strong>当前词汇：</strong> ' + w.map(x=> `${x.han}(${x.pin})＝${x.it} ${x.emo||''}`).join(' · ');
+  }
+  document.getElementById('addWord').addEventListener('click',()=>{
+    const han=document.getElementById('inHan').value.trim();
+    const pin=document.getElementById('inPin').value.trim();
+    const it=document.getElementById('inIt').value.trim();
+    const emo=document.getElementById('inEmo').value.trim();
+    if(!han||!pin||!it){ alert('请填写：汉字 / 拼音 / 意大利语'); return; }
+    state.words.push({han,pin,it,emo}); save(state); renderWords();
+    document.getElementById('inHan').value=''; document.getElementById('inPin').value=''; document.getElementById('inIt').value=''; document.getElementById('inEmo').value='';
+    notify('已添加到词库！');
+  });
+
+  // ===== 游戏1：配对 =====
+  function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+  function sample(arr,n){ const s=[...arr]; shuffle(s); return s.slice(0, n); }
+  function buildMatch(){
+    const box=document.getElementById('matchBox'); box.innerHTML='';
+    const pick = sample(state.words, Math.min(6, state.words.length));
+    const left=document.createElement('div'); left.className='row';
+    const right=document.createElement('div'); right.className='row';
+
+    pick.forEach((w,i)=>{
+      const t=document.createElement('div'); t.className='tile shadow'; t.draggable=true; t.dataset.han=w.han;
+      t.innerHTML=`<div class="han">${w.han}</div><div class="pin tiny">${w.pin}</div>`;
+      t.addEventListener('dragstart', e=>{ e.dataTransfer.setData('text/plain', w.han); });
+      left.appendChild(t);
+    });
+
+    shuffle([...pick]).forEach(w=>{
+      const d=document.createElement('div'); d.className='drop'; d.dataset.han=w.han;
+      d.innerHTML = `<div class="row"><span class="emoji">${w.emo||'🎯'}</span> <strong>${w.it}</strong></div>`;
+      d.addEventListener('dragover', e=>e.preventDefault());
+      d.addEventListener('drop', e=>{
+        e.preventDefault(); const got=e.dataTransfer.getData('text/plain');
+        if(got===w.han){ d.classList.add('ok'); d.textContent='✅ ' + w.han + '='+w.it; addScore(5); beep(true); sayZh(w.han); } else { d.classList.add('bad'); addScore(-2); beep(false); setTimeout(()=>d.classList.remove('bad'),600); }
+      });
+      right.appendChild(d);
+    });
+
+    box.appendChild(left); box.appendChild(right);
+    const speakBox=document.getElementById('speakList'); speakBox.innerHTML='';
+    pick.forEach(w=>{ const b=document.createElement('button'); b.className='secondary'; b.textContent=w.han+' '+w.pin; b.addEventListener('click', ()=> sayZh(w.han)); speakBox.appendChild(b); });
+    document.getElementById('matchMsg').textContent='拖动汉字到正确的图片/词语上！';
+  }
+  document.getElementById('newMatch').addEventListener('click', buildMatch);
+
+  // ===== 游戏2：声调 =====
+  const toneButtons = [ ['一声','ˉ'], ['二声','ˊ'], ['三声','ˇ'], ['四声','ˋ'] ];
+  function toneNumberFromPinyin(pin){
+    // 粗略判断：看是否包含带调的韵母
+    const map={ 'ā':1,'á':2,'ǎ':3,'à':4, 'ē':1,'é':2,'ě':3,'è':4, 'ī':1,'í':2,'ǐ':3,'ì':4, 'ō':1,'ó':2,'ǒ':3,'ò':4, 'ū':1,'ú':2,'ǔ':3,'ù':4, 'ǖ':1,'ǘ':2,'ǚ':3,'ǜ':4 };
+    for(const ch of pin){ if(map[ch]) return map[ch]; }
+    return 5; // 轻声
+  }
+  function buildTone(){
+    const box=document.getElementById('toneBox'); box.innerHTML='';
+    const w = sample(state.words,1)[0];
+    const guessWord = w.pin.split(/[^a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]+/i).filter(Boolean)[0] || w.pin;
+    const rightTone = toneNumberFromPinyin(guessWord);
+
+    const q=document.createElement('div'); q.className='tile shadow'; q.innerHTML=`<div class="han">${w.han}</div><div class="pin">${w.pin}</div><div class="tiny muted">（选择 ${guessWord} 的声调）</div>`; box.appendChild(q);
+
+    const row=document.createElement('div'); row.className='row';
+    toneButtons.forEach((t,i)=>{
+      const b=document.createElement('button'); b.className='secondary'; b.textContent=t[0]+' '+t[1];
+      b.addEventListener('click',()=>{
+        if(i+1===rightTone){ addScore(4); beep(true); sayZh(w.han); document.getElementById('toneMsg').textContent='答对啦！Bravissimo/a!'; unlock('TONE-1','声调小达人','首次完成声调题'); }
+        else { addScore(-1); beep(false); document.getElementById('toneMsg').textContent='再想想～ Ci riprovi!'; }
+      });
+      row.appendChild(b);
+    });
+    box.appendChild(row);
+  }
+  document.getElementById('newTone').addEventListener('click', buildTone);
+
+  // ===== 游戏3：部首拼拼乐（示例：氵 + 青 → 清；木 + 目 → 相；扌 + 及 → 拿(非严谨)）
+  const radPool=[
+    {target:'清',radical:'氵',phonetic:'青',hint:'水（氵）+ 青（发音 qīng）'},
+    {target:'相',radical:'木',phonetic:'目',hint:'木 + 目（看）'},
+    {target:'明',radical:'日',phonetic:'月',hint:'日 + 月'},
+  ];
+  function buildRad(){
+    const box=document.getElementById('radBox'); box.innerHTML='';
+    const x = sample(radPool,1)[0];
+    const left=document.createElement('div'); left.className='row';
+    const r1=document.createElement('div'); r1.className='tile'; r1.textContent=x.radical; r1.draggable=true; r1.dataset.kind='rad';
+    const r2=document.createElement('div'); r2.className='tile'; r2.textContent=x.phonetic; r2.draggable=true; r2.dataset.kind='pho';
+    r1.addEventListener('dragstart', e=> e.dataTransfer.setData('text/plain','rad:'+x.radical));
+    r2.addEventListener('dragstart', e=> e.dataTransfer.setData('text/plain','pho:'+x.phonetic));
+    left.appendChild(r1); left.appendChild(r2);
+
+    const target=document.createElement('div'); target.className='drop'; target.style.minWidth='220px';
+    target.innerHTML = `<div class="tiny muted">把部首与另一部分拖进来 → 组成 <strong>${x.target}</strong></div>`;
+    let gotRad=false, gotPho=false;
+    target.addEventListener('dragover', e=>e.preventDefault());
+    target.addEventListener('drop', e=>{
+      e.preventDefault(); const d=e.dataTransfer.getData('text/plain');
+      if(d.startsWith('rad:') && !gotRad){ gotRad=true; target.classList.add('ok'); target.innerHTML='<div class="row"><span class="tile">'+x.radical+'</span><span class="tile">?</span></div>'; beep(true); }
+      else if(d.startsWith('pho:') && gotRad && !gotPho){ gotPho=true; target.classList.add('ok'); target.innerHTML='<div class="row"><span class="tile">'+x.radical+'</span><span class="tile">'+x.phonetic+'</span><span class="big">→ '+x.target+' ✅</span></div>'; addScore(6); sayZh(x.target); unlock('RAD-1','部首拼拼乐','完成一次部首拼装'); }
+      else { target.classList.add('bad'); beep(false); setTimeout(()=>target.classList.remove('bad'),600); }
+      document.getElementById('radMsg').textContent='提示 Hint：'+x.hint;
+    });
+
+    box.appendChild(left); box.appendChild(target);
+    document.getElementById('radMsg').textContent='提示 Hint：'+x.hint;
+  }
+  document.getElementById('newRad').addEventListener('click', buildRad);
+
+  // ===== 游戏4：记忆翻翻乐 =====
+  let memState=null;
+  function buildMem(){
+    const board=document.getElementById('memBoard'); board.innerHTML='';
+    const pick=sample(state.words, Math.min(6, state.words.length));
+    const cards=[]; pick.forEach((w,i)=>{
+      cards.push({id:'h'+i, key:i, face:w.han, kind:'han'});
+      cards.push({id:'i'+i, key:i, face:(w.emo||'🎯')+' '+w.it, kind:'it'});
+    });
+    shuffle(cards);
+    memState={open:[], matched:new Set(), cards};
+    cards.forEach(c=> board.appendChild(makeCard(c)) );
+    document.getElementById('memMsg').textContent='点击两张卡，找出一对～';
+  }
+  function makeCard(c){
+    const cell=document.createElement('div'); const card=document.createElement('div'); card.className='cardflip'; card.dataset.id=c.id; card.dataset.key=c.key; card.dataset.kind=c.kind;
+    const front=document.createElement('div'); front.className='front'; front.textContent='？';
+    const back=document.createElement('div'); back.className='back'; back.textContent=c.face;
+    card.appendChild(front); card.appendChild(back); cell.appendChild(card);
+    cell.addEventListener('click', ()=> onFlip(card));
+    return cell;
+  }
+  function onFlip(card){
+    const id=card.dataset.id; if(memState.matched.has(id) || card.classList.contains('flip')) return;
+    card.classList.add('flip'); memState.open.push(card);
+    if(memState.open.length===2){
+      const [a,b]=memState.open; const ok = a.dataset.key===b.dataset.key && a.dataset.kind!==b.dataset.kind;
+      setTimeout(()=>{
+        if(ok){ addScore(5); beep(true); memState.matched.add(a.dataset.id); memState.matched.add(b.dataset.id); sayZhFromKey(a.dataset.key); }
+        else { addScore(-1); beep(false); a.classList.remove('flip'); b.classList.remove('flip'); }
+        memState.open=[];
+        if(memState.matched.size===memState.cards.length){ document.getElementById('memMsg').textContent='全部配对成功！Ottimo!'; unlock('MEM-1','记忆翻翻乐','完成一次配对'); }
+      }, 500);
+    }
+  }
+  function sayZhFromKey(k){ /* 简单读出对应汉字 */ }
+  document.getElementById('newMem').addEventListener('click', buildMem);
+
+  // ===== 初始渲染 =====
+  function renderAll(){ renderScore(); renderBadges(); renderWords(); }
+  renderAll();
+  // 默认停在主页
+
+})();
+</script>
+</body>
+</html>
